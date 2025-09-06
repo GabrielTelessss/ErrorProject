@@ -18,6 +18,7 @@ interface RecordDetailsModalProps {
   records: ErrorRecord[];
   project: Project;
   tags: Tag[];
+  currentUser: string;
   onClose: () => void;
   onEdit: () => void;
   onAddComment: (recordId: string, text: string, author: string) => void;
@@ -29,12 +30,13 @@ export function RecordDetailsModal({
   records,
   project,
   tags,
+  currentUser,
   onClose,
   onEdit,
   onAddComment
 }: RecordDetailsModalProps) {
   const [newComment, setNewComment] = useState('');
-  const [commentAuthor, setCommentAuthor] = useState('');
+  const [commentAuthor, setCommentAuthor] = useState(currentUser);
 
   const record = records.find(r => r.id === recordId);
 
@@ -51,10 +53,10 @@ export function RecordDetailsModal({
   };
 
   const handleAddComment = () => {
-    if (newComment.trim() && commentAuthor.trim()) {
+    if (newComment.trim()) {
       onAddComment(record.id, newComment, commentAuthor);
       setNewComment('');
-      setCommentAuthor('');
+      setCommentAuthor(currentUser);
     }
   };
 
@@ -167,12 +169,9 @@ export function RecordDetailsModal({
 
             {/* Add New Comment */}
             <div className="space-y-3">
-              <Input
-                placeholder="Seu nome"
-                value={commentAuthor}
-                onChange={(e) => setCommentAuthor(e.target.value)}
-                className="text-sm"
-              />
+              <div className="text-sm text-muted-foreground">
+                Comentando como: <span className="font-medium text-foreground">{commentAuthor}</span>
+              </div>
               <Textarea
                 placeholder="Adicione um comentário..."
                 value={newComment}
@@ -181,7 +180,7 @@ export function RecordDetailsModal({
               />
               <Button
                 onClick={handleAddComment}
-                disabled={!newComment.trim() || !commentAuthor.trim()}
+                disabled={!newComment.trim()}
                 className="w-full"
                 size="sm"
               >

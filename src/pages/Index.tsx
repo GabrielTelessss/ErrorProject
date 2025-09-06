@@ -3,7 +3,11 @@ import { ErrorManager } from '@/components/ErrorManager';
 import { useErrorRecords } from '@/hooks/useErrorRecords';
 import { RecordDetailsModal } from '@/components/RecordDetailsModal';
 
-const Index = () => {
+interface IndexProps {
+  currentUser: string;
+}
+
+const Index = ({ currentUser }: IndexProps) => {
   const {
     records,
     projects,
@@ -54,6 +58,7 @@ const Index = () => {
           records={records}
           project={projects.find(p => p.id === currentRecord.projectId)!}
           tags={tags}
+          currentUser={currentUser}
           onClose={closeDetailsModal}
           onEdit={() => {}}
           onAddComment={addComment}

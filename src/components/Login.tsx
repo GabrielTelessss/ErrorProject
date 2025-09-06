@@ -19,10 +19,21 @@ const Login = ({ onLogin }: LoginProps) => {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
+  const validUsers = [
+    { username: "gabriel.teles", password: "123123" },
+    { username: "fellype", password: "123123" },
+    { username: "vinicius", password: "123123" },
+    { username: "gabriel.abba", password: "123123" },
+    { username: "douglas", password: "123123" },
+    { username: "maria", password: "123123" }
+  ];
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (username === "Gabriel.teles" && password === "123123") {
+    const user = validUsers.find(u => u.username === username.toLowerCase() && u.password === password);
+    if (user) {
       localStorage.setItem("isLoggedIn", "true");
+      localStorage.setItem("currentUser", user.username);
       onLogin(true);
     } else {
       setError("Credenciais inválidas");

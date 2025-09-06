@@ -91,6 +91,7 @@ export function TagSelector({ availableTags, selectedTags, onTagsChange, onAddTa
             {PRESET_COLORS.map(color => (
               <button
                 key={color}
+                type="button"
                 onClick={() => setSelectedColor(color)}
                 className={`w-6 h-6 rounded-full border-2 transition-all duration-200 ${
                   selectedColor === color ? 'border-white scale-110' : 'border-gray-300'
