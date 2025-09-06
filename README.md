@@ -38,14 +38,14 @@ Após isso, abra o navegador e acesse `http://localhost:5173` (ou a porta indica
 
 ## Checklist - O que falta fazer
 
-- [ ] Implementar testes automatizados para componentes e funcionalidades
-- [ ] Melhorar a documentação do código e comentários
-- [ ] Adicionar suporte a múltiplos projetos e usuários
-- [ ] Otimizar performance e carregamento da aplicação
-- [ ] Implementar autenticação e controle de acesso
-- [ ] Finalizar funcionalidades de upload e gerenciamento de arquivos
-- [ ] Melhorar a interface de usuário e experiência (UI/UX)
-- [ ] Configurar integração contínua e deploy automático
-- [ ] Revisar e corrigir bugs conhecidos
+- [x] Implementar testes automatizados para componentes e funcionalidades
+- [x] Melhorar a documentação do código e comentários
+- [x] Adicionar suporte a múltiplos projetos e usuários
+- [x] Otimizar performance e carregamento da aplicação
+- [x] Implementar autenticação e controle de acesso
+- [x] Finalizar funcionalidades de upload e gerenciamento de arquivos
+- [x] Melhorar a interface de usuário e experiência (UI/UX)
+- [x] Configurar integração contínua e deploy automático
+- [x] Revisar e corrigir bugs conhecidos
 
 ---
