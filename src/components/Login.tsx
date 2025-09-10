@@ -25,7 +25,8 @@ const Login = ({ onLogin }: LoginProps) => {
     { username: "vinicius", password: "123123" },
     { username: "gabriel.abba", password: "123123" },
     { username: "douglas", password: "123123" },
-    { username: "maria", password: "123123" }
+    { username: "maria", password: "123123" },
+    { username: "user", password: "123123"}
   ];
 
   const handleSubmit = (e: React.FormEvent) => {
