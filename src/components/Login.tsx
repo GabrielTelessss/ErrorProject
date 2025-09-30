@@ -26,6 +26,7 @@ const Login = ({ onLogin }: LoginProps) => {
     { username: "gabriel.abba", password: "123123" },
     { username: "douglas", password: "123123" },
     { username: "maria", password: "123123" },
+    { username: "thays", password: "123123" },
     { username: "user", password: "123123"}
   ];
 
